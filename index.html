@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Face Attendance - Điểm danh khuôn mặt</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Face Attendance</h1>
+      <p>Hệ thống điểm danh bằng nhận diện khuôn mặt</p>
+    </div>
+    <span class="status" id="modelStatus">Đang tải mô hình...</span>
+  </header>
+
+  <main>
+    <section class="camera-card">
+      <h2>Camera nhận diện</h2>
+      <div class="video-wrap">
+        <video id="video" autoplay muted playsinline></video>
+        <div id="cameraMessage" class="camera-message">Nhấn “Bật camera” để bắt đầu</div>
+      </div>
+      <div class="actions">
+        <button id="startCamera">Bật camera</button>
+        <button id="stopCamera" class="secondary" disabled>Tắt camera</button>
+      </div>
+      <p id="recognitionResult" class="result">Chưa nhận diện</p>
+      <p class="hint">Đưa khuôn mặt vào giữa khung hình, đủ ánh sáng và nhìn thẳng camera.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Đăng ký khuôn mặt</h2>
+      <label for="personName">Họ và tên</label>
+      <input id="personName" type="text" placeholder="Ví dụ: Nguyễn Văn A">
+      <button id="registerFace" disabled>Đăng ký khuôn mặt hiện tại</button>
+      <p class="hint">Bật camera trước. Mỗi người nên đăng ký trong điều kiện ánh sáng rõ.</p>
+      <div class="divider"></div>
+      <h2>Danh sách đã đăng ký <span id="peopleCount">(0)</span></h2>
+      <ul id="peopleList" class="people-list"></ul>
+    </section>
+
+    <section class="panel attendance-panel">
+      <div class="section-heading">
+        <h2>Lịch sử điểm danh</h2>
+        <button id="exportCsv" class="secondary">Xuất CSV</button>
+      </div>
+      <p class="hint">Mỗi người chỉ được ghi nhận một lần trong ngày trên trình duyệt này.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Họ tên</th><th>Ngày</th><th>Giờ</th></tr></thead>
+          <tbody id="attendanceList">
+            <tr><td colspan="3" class="empty">Chưa có dữ liệu điểm danh</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <button id="clearAttendance" class="danger">Xóa lịch sử điểm danh</button>
+    </section>
+  </main>
+  <footer>Đồ án thực hành • Dữ liệu lưu trên trình duyệt đang sử dụng</footer>
+</body>
+</html>
